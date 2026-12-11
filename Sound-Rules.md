@@ -115,7 +115,7 @@ The longer a model thinks, the more of its reasoning you hear underneath.
 
 The **language dropdown** (above *Chords ON*) chooses the language of the whole conversation:
 - The model is told to **answer in that language**.
-- The reply voices rotate through that language's voices (German, for example, has 9 voices: Anna, Eddy, Flo, Grandma, Grandpa, Helena, Martin, Reed, Rocko, Sandy, Shelley …).
+- The reply voices rotate through that language's voices (German, for example, has 9 voices: Anna, Eddy, Flo, Grandma, Grandpa, Reed, Rocko, Sandy, Shelley).
 - **The singing voices (Good News, Bad News, Cellos, Organ, Bells) sing in every language.** They only exist in English, so they sing German or French text with an English accent.
 - Your own phrase is spoken by the first speaking voice of that language.
 - **Mix (random):** every reply comes in a different, randomly chosen language with a matching voice.
