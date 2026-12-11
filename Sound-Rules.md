@@ -150,6 +150,22 @@ A number with "Hz" sets the pitch (default 220 Hz). "short" / "quick" makes it 0
 
 ---
 
+## The circle: what the colour rings mean
+
+`ring_sizes()`, `draw_legend()`
+
+In the middle of the screen, every sound layer has its own translucent circle, in the **same colour as its slider**. The legend at the top left shows the live numbers behind each circle.
+
+| ring | colour | size (radius in pixels) | meaning |
+|---|---|---|---|
+| **DRONE** | orange | 30 + 90 × drone level | the drone's volume right now: your slider, the scene words, and the rise while the model thinks |
+| **YOUR WORDS** | pink | 22 × sounds playing × slider | how many chords / drums / clicks from your phrase are sounding |
+| **MODEL** | turquoise | 22 × sounds playing × slider | how many chords from the model's reply, thinking murmur and designed sounds are sounding |
+| **VOICE** | light blue | 70 × voices speaking × slider | appears while a voice speaks (2 voices = twice as big) |
+| **CPU** | grey line | 40 + 2 × CPU % | how hard the computer works |
+
+The rings overlap at 30 % opacity, so the colours mix. When nothing plays, only the orange drone circle and the grey line remain.
+
 ## The sliders
 
 | slider | controls |
@@ -160,7 +176,7 @@ A number with "Hz" sets the pitch (default 220 Hz). "short" / "quick" makes it 0
 | **CHORDS/SEMANTIC** | your words: chords, drums, clicks |
 | **LLM RESPONSE** | the model: reply chords, thinking murmur, designed sounds |
 
-Volume sliders go from 0 to 1.5 (1.0 = normal).
+Volume sliders go from 0 to 1.5 (1.00 = normal); the number next to each slider shows that value.
 
 ## Settings without code (environment variables)
 
