@@ -152,19 +152,20 @@ A number with "Hz" sets the pitch (default 220 Hz). "short" / "quick" makes it 0
 
 ## The circle: what the colour rings mean
 
-`ring_sizes()`, `draw_legend()`
+`ring_sizes()`, `draw_light_ring()`, `draw_legend()`
 
-In the middle of the screen, every sound layer has its own translucent circle, in the **same colour as its slider**. The legend at the top left shows the live numbers behind each circle.
+In the middle of the screen, every layer has its own disc of coloured **light**, in the same colour as its slider. Each disc has a bright rim that fades toward the centre. The discs are **added** like coloured spotlights, so where they overlap **new colours appear**: violet on orange turns mauve, pink and turquoise make lavender, orange and turquoise make pale green. The legend at the top left shows the live number behind every disc.
 
 | ring | colour | size (radius in pixels) | meaning |
 |---|---|---|---|
 | **DRONE** | orange | 30 + 90 × drone level | the drone's volume right now: your slider, the scene words, and the rise while the model thinks |
-| **YOUR WORDS** | pink | 22 × sounds playing × slider | how many chords / drums / clicks from your phrase are sounding |
-| **MODEL** | turquoise | 22 × sounds playing × slider | how many chords from the model's reply, thinking murmur and designed sounds are sounding |
+| **LLM THINKING** | violet, pulsing | 30 + 8 × seconds | grows as long as the language model is working on an answer (or writing sound code) and disappears when it answers |
+| **YOUR WORDS** | pink | 22 × sounds playing × slider | how many chords / drums / clicks from *your* phrase are sounding |
+| **MODEL SOUNDS** | turquoise | 22 × sounds playing × slider | how many sounds made *from the model's answer* are sounding: reply chords, thinking murmur, designed sounds |
 | **VOICE** | light blue | 70 × voices speaking × slider | appears while a voice speaks (2 voices = twice as big) |
-| **CPU** | grey line | 40 + 2 × CPU % | how hard the computer works |
+| **CPU** | ring line, green → yellow → red | 40 + 2 × CPU % | how hard the computer works: green = relaxed, yellow ≈ 50 %, red = at the limit |
 
-The rings overlap at 30 % opacity, so the colours mix. When nothing plays, only the orange drone circle and the grey line remain.
+So one phrase draws a little story: pink (your words) → violet growing (the model thinks) → violet gone, turquoise and blue (the model answers, speaks and plays).
 
 ## The sliders
 
