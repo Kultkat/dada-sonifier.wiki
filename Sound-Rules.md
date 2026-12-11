@@ -39,12 +39,20 @@ You type a phrase and press Enter. Then:
   | 15 % | minor 7 (0 3 7 10) |
 
 - **Long words sound long:** duration = letters × 0.8 s (min 2 s, max 15 s). A word fades in over 0.12 s and fades out over the last 45 %.
-- **Every note gets one of 6 instruments** at random (about 1 in 6 each): plucked string (`Blit`), soft pad (two detuned sines), filtered noise, bright FM bell, dark FM bass, detuned supersaw.
+- **Short words are soft, long words ring like bells.** Every note gets one of 6 instruments: plucked string (`Blit`), soft pad (two detuned sines), filtered noise, FM bell, dark FM bass, detuned supersaw. *Which* one is still chance, but the word length tilts the dice. "Brightness" goes from 0 (3 letters or fewer) to 1 (10 letters or more):
+
+  | word | mostly | attack | bell / pluck |
+  |---|---|---|---|
+  | short ("sun", "we") | soft pads, breathy noise | slow swell (up to 0.7 s) | almost never, and soft |
+  | medium ("forest") | a mix | medium | sometimes |
+  | long ("ununterbrochen") | FM bells, plucks, supersaw | quick (0.12 s) | often, and metallic |
+
+  The FM bells and the bass also get more metallic overtones (FM index 1.5 → 7.5) the longer the word is.
 - **Every note gets a random position** between left and right speaker.
 - All chords share one **echo + reverb**.
 - The words of your phrase start **0.12 s apart**, so they overlap into a cloud.
 
-**Try:** "zzz" (high and short) versus "aaaaaaaaaaaa" (low and long).
+**Try:** "zzz" (high, short, soft) versus "aaaaaaaaaaaa" (low, long, ringing).
 
 ## 2 · Special words
 
@@ -103,6 +111,18 @@ The longer a model thinks, the more of its reasoning you hear underneath.
 
 **Try:** "Look, a good old moon" (O-rich → big room) versus "Eeeeeek, the deep green sea" (E-rich → echo).
 
+### Languages
+
+The **language dropdown** (above *Chords ON*) chooses the language of the whole conversation:
+- The model is told to **answer in that language**.
+- The reply voices rotate through that language's voices (German, for example, has 9 voices: Anna, Eddy, Flo, Grandma, Grandpa, Helena, Martin, Reed, Rocko, Sandy, Shelley …).
+- **The singing voices (Good News, Bad News, Cellos, Organ, Bells) sing in every language.** They only exist in English, so they sing German or French text with an English accent.
+- Your own phrase is spoken by the first speaking voice of that language.
+- **Mix (random):** every reply comes in a different, randomly chosen language with a matching voice.
+- Every computer can have its own language. In a network conversation, each machine answers the others in its own language.
+
+All of this uses the voices built into macOS (about 40 languages), so it needs no download and almost no CPU. The vowel effects work the same way in every language, but the special words (drum, ocean, low …) are English only.
+
 ## 6 · The reply as chords
 
 `sonify_model_response()`
@@ -154,7 +174,7 @@ A number with "Hz" sets the pitch (default 220 Hz). "short" / "quick" makes it 0
 
 `ring_sizes()`, `draw_light_ring()`, `draw_legend()`
 
-In the middle of the screen, every layer has its own disc of coloured **light**, in the same colour as its slider. Each disc has a bright rim that fades toward the centre. The discs are **added** like coloured spotlights, so where they overlap **new colours appear**: violet on orange turns mauve, pink and turquoise make lavender, orange and turquoise make pale green. The legend at the top left shows the live number behind every disc.
+In the middle of the screen, every layer has its own smooth disc of coloured **light**, in the same colour as its slider. Each disc has a bright rim that fades toward the centre. The discs are **added** like coloured spotlights, so where they overlap **new colours appear**: violet on orange turns mauve, pink and turquoise make lavender, orange and turquoise make pale green. The legend at the top left shows the live number behind every disc.
 
 | ring | colour | size (radius in pixels) | meaning |
 |---|---|---|---|
@@ -163,7 +183,7 @@ In the middle of the screen, every layer has its own disc of coloured **light**,
 | **YOUR WORDS** | pink | 22 × sounds playing × slider | how many chords / drums / clicks from *your* phrase are sounding |
 | **MODEL SOUNDS** | turquoise | 22 × sounds playing × slider | how many sounds made *from the model's answer* are sounding: reply chords, thinking murmur, designed sounds |
 | **VOICE** | light blue | 70 × voices speaking × slider | appears while a voice speaks (2 voices = twice as big) |
-| **CPU** | ring line, green → yellow → red | 40 + 2 × CPU % | how hard the computer works: green = relaxed, yellow ≈ 50 %, red = at the limit |
+| **CPU** | ring line, green → yellow → red | 40 + 2 × CPU % | how hard the computer works: green = relaxed, yellow ≈ 50 %, red = at the limit. It glides to the new value over about half a second instead of jumping. |
 
 So one phrase draws a little story: pink (your words) → violet growing (the model thinks) → violet gone, turquoise and blue (the model answers, speaks and plays).
 
@@ -189,6 +209,7 @@ Put them in `dada.local.env` (one per line, e.g. `export DADA_VOICE_FX=0.5`):
 | `DADA_NET` | 1 | network on at start |
 | `DADA_NET_HOPS` | 0 | turns before a conversation stops (0 = never) |
 | `DADA_NET_GAP` | 3 | seconds before passing a reply on |
+| `DADA_LANG` | en | starting language: en, de, fr, es, it, pt, nl, sv, fi, pl, tr, ru, ja, zh, ko or mix |
 | `DADA_VOICE_FX` | 1 | starting value of the VOICE FX slider |
 | `DADA_SPEAK_INPUT` | 1 | speak what you type |
 | `DADA_INPUT_VOICE` | Samantha | voice for your words (`say -v ?` lists them) |
